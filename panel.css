@@ -7,7 +7,11 @@
 /* Midnight theme: black surfaces, electric green accents, neutral readable text. */
 :root{color-scheme:dark;--ink:#edf2ef;--muted:#9ba79f;--green:#b4ff39;--line:#29302b;--bg:#080a09}
 body{background:var(--bg);scrollbar-color:#39443a var(--bg)}
-.logo{background:var(--green);color:#101708}
+.logo {
+  background: none !important;
+  box-shadow: none !important;
+  object-fit: contain;
+}
 .version{border-color:#425732;color:var(--green)}
 .hero{background:#111610;border-color:#2d3b25}
 h1 span{color:var(--green)}
