@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoGPU · 抢卡控制台</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<main>
+  <header><div class="brand"><span class="logo">A</span><div><strong>AutoGPU<span class="version">PRO</span></strong><p>让算力，及时就位。</p></div></div><span class="local">● 本地运行</span></header>
+  <section class="hero"><h1>下一张显卡，<br><span>交给我来等。</span></h1><p>选择设备或设定条件，自动守候可用算力。</p></section>
+  <section class="status-card"><div class="status-top"><span id="statusDot" class="dot"></span><strong id="statusTitle">准备就绪</strong><span id="round">STANDBY</span></div><p id="status">打开 AutoDL 页面，扫描后开始。</p><div class="metrics"><div><span>已运行</span><b id="elapsed">00:00</b></div><div><span>轮询次数</span><b id="attempts">0</b></div><div><span>成功实例</span><b id="success">0</b></div></div></section>
+  <nav class="tabs"><button class="tab active" data-mode="instances">已有实例开机</button><button class="tab" data-mode="create">抢租新实例</button></nav>
+  <div class="section-head"><h2 id="selectionTitle">选择你的实例</h2><button id="scan" class="scan-btn">↻ 扫描当前页面</button></div>
+  <p id="pageHint" class="hint">先打开实例列表，获取当前页的设备。</p>
+  <div id="instancesView"><div id="instanceList" class="selection-list"></div><button id="openList" class="outline full">打开 AutoDL 实例列表 ↗</button></div>
+  <div id="createView" hidden>
+    <div class="note">① 先扫描实例列表建立基线。② 在创建页选好镜像、CUDA、数量、系统盘和启动命令，再扫描保存。仅支持按量计费。</div>
+    <div id="configSummary" class="config-summary">尚未读取网页配置</div>
+    <label class="field-label">允许地区 <span>勾选后循环检测</span></label><div id="regionList" class="chips"></div>
+    <div class="field-grid"><label>只抢这些 GPU<input id="include" placeholder="例如：5090，4090"></label><label>排除这些 GPU<input id="exclude" placeholder="例如：4090D，3090"></label></div>
+    <div id="gpuList" class="gpu-list"></div>
+    <div class="field-grid"><label>允许的规格<input id="specInclude" placeholder="留空 = 全部规格"></label><label>排除的规格<input id="specExclude" placeholder="例如：经济型"></label></div>
+    <div class="field-grid"><label>最低 vCPU / 核<input id="minCpu" type="number" min="0" value="0"></label><label>最低内存 / GB<input id="minMemory" type="number" min="0" value="0"></label></div>
+    <label class="field-label">GPU 数量 <span>需与网页一致</span><input id="gpuCount" type="number" min="1" max="8" value="1"></label>
+    <button id="openCreate" class="outline full">打开 AutoDL 创建页面 ↗</button>
+  </div>
+  <section class="settings"><div class="section-head"><h2>运行规则</h2><span class="tag">可控 · 可停止</span></div><label class="field-label">轮询间隔 / 秒<input id="interval" type="number" min="1" max="300" value="15"></label><label class="field-label">停止方式<select id="stopMode"><option value="duration">运行指定时长</option><option value="datetime">运行到指定日期时间</option></select></label><label id="durationField" class="field-label">运行时长 / 分钟<input id="minutes" type="number" min="1" max="1440" value="60"></label><label id="datetimeField" class="field-label" hidden>停止日期与时间<input id="stopAt" type="datetime-local" step="60"><span class="timezone-hint">按本机时区计算</span></label><p class="hint">到时停止抢卡，不会关闭已开机的实例。轮询间隔为每轮操作完成后的等待时间，最低 1 秒；页面加载耗时另计。</p></section>
+  <label class="consent"><input id="consent" type="checkbox"><span>我确认所选实例或网页配置，允许自动开机／创建并产生 AutoDL 费用。成功或到时后停止。</span></label>
+  <div id="error" role="alert" hidden></div>
+  <div class="actions"><button id="start" class="primary">开始守候 <span>→</span></button><button id="stop" class="stop">■ 停止</button></div>
+  <div id="lockNotice" class="note" hidden>创建提交锁已保留。请核对 AutoDL 实例列表，确认结果后再解除锁定。<button id="release" class="text-btn">已核对，解除锁定</button></div>
+  <details class="log-box" open><summary>运行记录 <span>最近 80 条</span></summary><ol id="logs"><li>等待启动任务</li></ol></details>
+  <footer>保持 Chrome 和目标标签页打开 · 电脑休眠时无法抢卡<br>本地保存配置，不上传登录信息。<span id="demo"></span></footer>
+</main><script src="rules.js"></script><script src="page-client.js"></script><script src="panel.js"></script>
+</body></html>

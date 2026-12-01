@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "AutoGPU · AutoDL 抢卡助手",
+  "version": "1.0.0",
+  "description": "扫描 AutoDL Pro 实例，按规则轮询开机或创建，成功后桌面通知。",
+  "permissions": ["storage", "notifications", "sidePanel", "scripting"],
+  "host_permissions": ["https://www.autodl.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "打开 AutoGPU 抢卡助手" },
+  "side_panel": { "default_path": "panel.html" },
+  "icons": { "128": "icons/icon128.png" },
+  "content_scripts": [{
+    "matches": ["https://www.autodl.com/*"],
+    "js": ["rules.js", "adapter.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}
